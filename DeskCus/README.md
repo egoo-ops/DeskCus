@@ -19,7 +19,7 @@ DeskCus is a small native Windows desktop app for personalizing common settings 
 
 Changes are limited to the current Windows user. DeskCus does not download themes, install drivers, modify system files, or restart Explorer. Windows may require signing out or refreshing Explorer for taskbar changes. Windows 11 may require dark mode to display the accent color on the taskbar.
 
-Profiles are stored in `%AppData%\DeskCus\profiles.xml`; cat and character companion preferences are saved in `%AppData%\DeskCus\cat.xml`. The shotgun MP3 remains a separate local file in Downloads rather than being embedded in the executable. Existing profiles created by earlier versions remain compatible.
+Profiles are stored in `%AppData%\DeskCus\profiles.xml`; cat and character companion preferences are saved in `%AppData%\DeskCus\cat.xml`. The shotgun MP3 remains a separate local file at `Assets\1213.mp3` beside the executable rather than being embedded in it. Existing profiles created by earlier versions remain compatible.
 
 ## Build
 

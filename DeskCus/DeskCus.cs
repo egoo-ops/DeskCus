@@ -74,10 +74,7 @@ namespace DeskCus
 
         internal static string GetDefaultShotgunSoundPath()
         {
-            string path = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                "Downloads", "1213.mp3");
-            return path;
+            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "1213.mp3");
         }
     }
 
@@ -178,7 +175,8 @@ namespace DeskCus
                 return;
             }
             if (!File.Exists(path))
-                throw new FileNotFoundException("The shotgun sound MP3 is missing from your Downloads folder.", path);
+                throw new FileNotFoundException(
+                    "The shotgun sound MP3 is missing from the Assets folder next to DeskCus.exe.", path);
 
             string newAlias = DeviceAliasPrefix + nextAliasNumber.ToString(CultureInfo.InvariantCulture);
             nextAliasNumber++;
@@ -2686,7 +2684,7 @@ namespace DeskCus
                 if (showErrorDialog)
                     MessageBox.Show(this, ex.Message, "Shotgun sound not found",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                SetStatus("The shotgun sound MP3 is missing from Downloads.");
+                SetStatus("The shotgun sound MP3 is missing from the Assets folder next to DeskCus.exe.");
                 return false;
             }
             catch (InvalidOperationException ex)
